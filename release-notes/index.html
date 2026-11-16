@@ -13,11 +13,57 @@
       <h3>Release Notes</h3>
       <p>Weekly release notes for my side projects, written by a bot every Sunday from the week's commits and pull requests.</p>
       <p>
+        <a href="#2026-W46">2026-W46</a> &middot;
         <a href="#2026-W45">2026-W45</a> &middot;
         <a href="#2026-W44">2026-W44</a> &middot;
         <a href="#2026-W43">2026-W43</a> &middot;
         <a href="#2026-W42">2026-W42</a>
       </p>
+      <section id="2026-W46">
+        <h2>2026-W46 (Nov 9 to Nov 15, 2026)</h2>
+        <p><em>3 active days | 1 repo | 9 PRs merged | 0 commits</em></p>
+        <p><strong>Week in a sentence:</strong> rss-reader now refuses to let signed-in users save posts from feeds they don't follow, closing a gap that exposed other users' article content.</p>
+        <h3>rss-reader</h3>
+        <p><strong>Improvements</strong></p>
+        <ul>
+          <li>An edited headline shows "originally titled …" under the post's date, so you can see what it used to say.</li>
+          <li>The privacy page is rewritten in plain language, and its warrant canary is renewed automatically every quarter.</li>
+        </ul>
+        <p><strong>Reliability</strong></p>
+        <ul>
+          <li>Deploys no longer fall into a full restore when the replica backlog is large: the handover waits up to 90 seconds instead of 20. Six of 15 recent deploys timed out at 20 seconds, leaving writes down 70 to 90 seconds instead of about 29.</li>
+        </ul>
+        <p><strong>Fixes</strong></p>
+        <ul>
+          <li>A headline edit updates the existing post in place and keeps its read and saved state, instead of adding a second unread copy. Duplicates already stored stay.</li>
+          <li>Save and unsave accept only posts you can already see; anything else returns 404.</li>
+        </ul>
+        <p><strong>Infrastructure</strong></p>
+        <ul>
+          <li>The solution builds with zero warnings, down from 111 across 17 codes, and every fix is made in code rather than suppressed.</li>
+          <li>Leftover config from the retired Static Web Apps API proxy is removed from the repo.</li>
+        </ul>
+        <p><strong>Documentation</strong></p>
+        <ul>
+          <li>The repo's docs shrink from about 4,300 lines to under 400. The self-hosting guide is removed; the README and ARCHITECTURE cover what's left.</li>
+        </ul>
+        <details><summary>Raw activity</summary>
+        <p><strong><a href="https://github.com/brandonchastain/rss-reader">brandonchastain/rss-reader</a></strong></p>
+        <ul>
+          <li>PR <a href="https://github.com/brandonchastain/rss-reader/pull/223">#223</a> docs: simplify and de-stale the docs; Claude-only agent setup</li>
+          <li>PR <a href="https://github.com/brandonchastain/rss-reader/pull/224">#224</a> chore: drop config left over from the SWA API proxy and Functions host</li>
+          <li>PR <a href="https://github.com/brandonchastain/rss-reader/pull/225">#225</a> chore: fix all build warnings (111 → 0)</li>
+          <li>PR <a href="https://github.com/brandonchastain/rss-reader/pull/222">#222</a> fix(durability): wait for the handover follower while it advances</li>
+          <li>PR <a href="https://github.com/brandonchastain/rss-reader/pull/221">#221</a> fix(auth): keep 404/405 for unmatched routes; require auth per endpoint</li>
+          <li>PR <a href="https://github.com/brandonchastain/rss-reader/pull/220">#220</a> fix(auth): scope save/unsave to visible posts; centralise caller resolution</li>
+          <li>PR <a href="https://github.com/brandonchastain/rss-reader/pull/219">#219</a> docs(privacy): plain-language policy, warrant canary, quarterly renewal</li>
+          <li>PR <a href="https://github.com/brandonchastain/rss-reader/pull/218">#218</a> docs(ship): drop the stale service-worker hard-refresh note</li>
+          <li>PR <a href="https://github.com/brandonchastain/rss-reader/pull/217">#217</a> fix(posts): update a retitled post in place instead of duplicating it</li>
+          <li>Deployed to production (20x)</li>
+        </ul>
+        </details>
+      </section>
+      <hr/>
       <section id="2026-W45">
         <h2>2026-W45 (Nov 2 to Nov 8, 2026)</h2>
         <p><em>7 active days | 2 repos | 11 PRs merged | 0 commits</em></p>
